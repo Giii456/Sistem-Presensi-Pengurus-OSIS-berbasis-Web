@@ -1,0 +1,18 @@
+Melanjutkan proyek Sistem Presensi OSIS Next.js + Supabase yang sudah diinisialisasi.
+
+Tolong buatkan halaman Registrasi Pengurus OSIS beserta fitur Perekaman Wajah Biometrik (1 per 1) di lokasi `src/app/dashboard/pengurus/page.tsx`:
+
+FITUR & ALUR KERJA:
+1. Formulir Input Pengurus (menggunakan komponen Form/Input dari shadcn/ui):
+   - Field: NIS, Nama Lengkap, dan Jabatan (Ketua, Sekbid, Anggota, dll).
+2. Modul Kamera & face-api.js (Component `src/components/FaceRegister.tsx`):
+   - Komponen memuat model `face-api.js` dari `/models`.
+   - Mengakses webcam pengguna dan menampilkan video feed interaktif.
+   - Tombol "Ambil Sampel Wajah": saat diklik, sistem mengekstrak 128-dimensional face descriptor dari wajah yang terdeteksi di kamera.
+   - Tampilkan indikator status visual (misal: "Wajah Terdeteksi & Berhasil Diekstraksi").
+3. Proses Simpan ke Database:
+   - Kirim data pengurus ke tabel `pengurus` di Supabase.
+   - Kirim array 128 float descriptor hasil ekstraksi ke tabel `face_descriptors` yang terhubung dengan `pengurus_id`.
+   - Tambahkan error handling jika wajah tidak terdeteksi atau NIS sudah terdaftar.
+
+Tuliskan kode React/TypeScript lengkap beserta komponen UI shadcn/ui yang dibutuhkan.

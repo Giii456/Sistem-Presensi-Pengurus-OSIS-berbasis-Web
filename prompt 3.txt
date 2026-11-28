@@ -1,0 +1,19 @@
+Melanjutkan proyek Sistem Presensi OSIS. Sekarang buatkan halaman Scanner Presensi Real-Time (`src/app/dashboard/scanner/page.tsx`) dan Dashboard Rekapitulasi (`src/app/dashboard/rekap/page.tsx`).
+
+1. FITUR SCANNER BIOMETRIK REAL-TIME (`src/components/FaceScanner.tsx`):
+   - Mengambil seluruh data `face_descriptors` beserta nama pengurus dari Supabase saat komponen di-mount, lalu konversi ke instans `faceapi.LabeledFaceDescriptors` di memori browser.
+   - Buka stream kamera web. Gunakan `requestAnimationFrame` atau interval untuk mendeteksi wajah secara kontinu di video feed.
+   - Lakukan matching menggunakan `faceapi.FaceMatcher` dengan threshold kemiripan (misal distance < 0.45 / akurasi > 85%).
+   - TAMPILAN UI (Tailwind CSS + shadcn/ui):
+     * Overlay canvas di atas video untuk menggambar bounding box wajah.
+     * Dynamic Status Card: Jika terdeteksi match, tampilkan alert/card hijau bertuliskan: "Wajah Terdeteksi: [Nama Pengurus] ([Jabatan]) - Success". Jika tidak dikenal, tampilkan badge warning.
+   - LOGGING AUTOMATION:
+     * Saat match tervalidasi, panggil API Route (`/api/presensi`) untuk mencatat log ke tabel `presensi_log`.
+     * Tambahkan proteksi cooldown timer (misal: 10 detik) per pengurus agar tidak terjadi pencatatan absensi ganda dalam satu sesi scanning.
+
+2. DASHBOARD REKAP PRESENSI (`src/app/dashboard/rekap/page.tsx`):
+   - Tabel absensi (shadcn/ui Table) yang menampilkan: Nama Pengurus, Jabatan, Waktu Presensi (formatted timestamp), dan Tingkat Akurasi Match.
+   - Aktifkan Supabase Realtime Subscription agar tabel otomatis terbarui secara live saat ada pengurus yang berhasil absen dari scanner tanpa perlu me-refresh halaman.
+   - Sediakan tombol export sederhana untuk mengunduh rekap data presensi ke format CSV.
+
+Tuliskan implementasi kode TypeScript, Next.js API route, dan komponen UI-nya secara utuh.

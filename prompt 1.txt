@@ -1,0 +1,36 @@
+Bertindaklah sebagai Full-Stack Senior Web Developer. Saya ingin membuat "Sistem Presensi OSIS Berbasis Web" dengan pengenalan wajah biometrik real-time.
+
+Tolong buatkan fondasi proyek dengan spesifikasi berikut:
+
+1. TECH STACK:
+   - Framework: Next.js (App Router, TypeScript)
+   - UI & Styling: Tailwind CSS, shadcn/ui, Lucide Icons
+   - Face Recognition: face-api.js (Client-side inference)
+   - Backend & Database: Supabase (PostgreSQL + Auth)
+
+2. SKEMA DATABASE (SUPABASE POSTGRESQL):
+   Buatkan skrip SQL DDL untuk dijalankan di Supabase SQL Editor:
+   - Tabel `pengurus`:
+     * id (UUID, PK, default gen_random_uuid())
+     * nis (VARCHAR, UNIQUE, NOT NULL)
+     * nama_lengkap (VARCHAR, NOT NULL)
+     * jabatan (VARCHAR, NOT NULL)
+     * status_aktif (BOOLEAN, default TRUE)
+     * created_at (TIMESTAMPTZ, default now())
+   - Tabel `face_descriptors`:
+     * id (UUID, PK, default gen_random_uuid())
+     * pengurus_id (UUID, FK ke pengurus.id ON DELETE CASCADE)
+     * descriptor (JSONB, NOT NULL) -> menyimpan array 128 angka vektor biometrik wajah
+     * created_at (TIMESTAMPTZ, default now())
+   - Tabel `presensi_log`:
+     * id (BIGINT, PK, IDENTITY)
+     * pengurus_id (UUID, FK ke pengurus.id)
+     * waktu_presensi (TIMESTAMPTZ, default now())
+     * status_kehadiran (VARCHAR, default 'Hadir')
+     * confidence_score (FLOAT, NOT NULL)
+
+3. SETUP CLIENT & CONFIG:
+   - Buatkan file `src/lib/supabase.ts` untuk inisialisasi Supabase Client SDK menggunakan variabel lingkungan `NEXT_PUBLIC_SUPABASE_URL` dan `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
+   - Siapkan direktori `public/models/` dan berikan instruksi file model weights dari face-api.js apa saja yang harus ditaruh di folder tersebut (tiny_face_detector, face_landmark_68, face_recognition).
+
+Berikan skrip instalasi package CLI, skrip SQL Supabase, dan file konfigurasinya secara rapi.
